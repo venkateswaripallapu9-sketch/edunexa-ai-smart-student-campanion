@@ -1,0 +1,51 @@
+{% extends "base_dashboard.html" %}
+{% block title %}Marks — EduNexa AI{% endblock %}
+{% block page_title %}My Marks{% endblock %}
+{% block content %}
+
+<div class="section-header">
+  <div>
+    <h1>Marks Overview</h1>
+    <p>Your performance across all recorded exams.</p>
+  </div>
+</div>
+
+<div class="card" style="margin-bottom:22px;">
+  <div class="card-title">Score Breakdown (%)</div>
+  {% if chart_labels %}
+    <canvas data-chart="bar" data-labels='{{ chart_labels|tojson }}' data-values='{{ chart_values|tojson }}' data-label="Score %" height="90"></canvas>
+  {% else %}
+    <div class="empty-state"><div class="icon">📊</div>No marks recorded yet.</div>
+  {% endif %}
+</div>
+
+<div class="card">
+  <div class="card-title">Detailed Marks</div>
+  {% if marks %}
+    <table>
+      <thead><tr><th>Subject</th><th>Exam Type</th><th>Marks</th><th>Percentage</th></tr></thead>
+      <tbody>
+      {% for m in marks %}
+        <tr>
+          <td>{{ m.subject_name }}</td>
+          <td>{{ m.exam_type }}</td>
+          <td>{{ m.marks_obtained }} / {{ m.max_marks|int }}</td>
+          <td>
+            {% set pct = (m.marks_obtained * 100.0 / m.max_marks)|round(1) %}
+            {% if pct >= 75 %}
+              <span class="badge badge-success">{{ pct }}%</span>
+            {% elif pct >= 50 %}
+              <span class="badge badge-warning">{{ pct }}%</span>
+            {% else %}
+              <span class="badge badge-danger">{{ pct }}%</span>
+            {% endif %}
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <div class="empty-state"><div class="icon">📄</div>No marks recorded yet.</div>
+  {% endif %}
+</div>
+{% endblock %}

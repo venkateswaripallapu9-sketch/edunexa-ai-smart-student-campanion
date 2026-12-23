@@ -1,0 +1,57 @@
+{% extends "base_dashboard.html" %}
+{% block title %}Admin Dashboard — EduNexa AI{% endblock %}
+{% block page_title %}Admin Dashboard{% endblock %}
+{% block content %}
+
+<div class="section-header">
+  <div>
+    <h1>Welcome back, {{ session.name }} 👋</h1>
+    <p>Here's what's happening across your campus.</p>
+  </div>
+</div>
+
+<div class="grid grid-4" style="margin-bottom:24px;">
+  <div class="card stat-card">
+    <div class="stat-icon">🎓</div>
+    <div><div class="stat-value">{{ counts.students }}</div><div class="stat-label">Students</div></div>
+  </div>
+  <div class="card stat-card">
+    <div class="stat-icon">👩‍🏫</div>
+    <div><div class="stat-value">{{ counts.faculty }}</div><div class="stat-label">Faculty</div></div>
+  </div>
+  <div class="card stat-card">
+    <div class="stat-icon">📘</div>
+    <div><div class="stat-value">{{ counts.subjects }}</div><div class="stat-label">Subjects</div></div>
+  </div>
+  <div class="card stat-card">
+    <div class="stat-icon">📚</div>
+    <div><div class="stat-value">{{ counts.notes }}</div><div class="stat-label">Notes Uploaded</div></div>
+  </div>
+</div>
+
+<div class="grid grid-2">
+  <div class="card">
+    <div class="card-title">Quick Actions</div>
+    <div style="display:flex; flex-direction:column; gap:10px;">
+      <a href="{{ url_for('admin_students') }}" class="btn btn-outline">+ Add Student</a>
+      <a href="{{ url_for('admin_faculty') }}" class="btn btn-outline">+ Add Faculty</a>
+      <a href="{{ url_for('admin_subjects') }}" class="btn btn-outline">+ Add Subject</a>
+      <a href="{{ url_for('admin_notifications') }}" class="btn btn-outline">📢 Broadcast Notification</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Recent Notifications</div>
+    {% if recent_notifications %}
+      {% for n in recent_notifications %}
+        <div style="padding:10px 0; border-bottom:1px solid var(--border);">
+          <div style="font-weight:600; font-size:0.9rem;">{{ n.title }}</div>
+          <div style="font-size:0.8rem; color:var(--text-muted);">{{ n.message }}</div>
+        </div>
+      {% endfor %}
+    {% else %}
+      <div class="empty-state"><div class="icon">🔔</div>No notifications yet.</div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

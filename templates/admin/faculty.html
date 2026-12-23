@@ -1,0 +1,79 @@
+{% extends "base_dashboard.html" %}
+{% block title %}Faculty — EduNexa AI{% endblock %}
+{% block page_title %}Manage Faculty{% endblock %}
+{% block content %}
+
+<div class="grid grid-2" style="align-items:start;">
+  <div class="card">
+    <div class="card-title">Add Faculty</div>
+    <form method="POST" action="{{ url_for('admin_faculty') }}">
+      <input type="hidden" name="action" value="add">
+      <div class="form-group"><label>Full Name</label><input type="text" name="name" class="form-control" required></div>
+      <div class="form-group"><label>Username</label><input type="text" name="username" class="form-control" required></div>
+      <div class="form-group"><label>Password</label><input type="text" name="password" class="form-control" placeholder="Default: faculty123"></div>
+      <div class="form-group"><label>Email</label><input type="email" name="email" class="form-control"></div>
+      <div class="form-group"><label>Department</label><input type="text" name="department" class="form-control"></div>
+
+      <div class="form-group">
+        <label>Branches Taught</label>
+        <select name="branch_scopes" class="form-control" multiple size="5">
+          <option value="ALL">All Branches</option>
+          {% for b in branches %}<option value="{{ b }}">{{ b }}</option>{% endfor %}
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Academic Years Taught</label>
+        <select name="academic_years" class="form-control" multiple size="4">
+          <option value="ALL">All Years</option>
+          <option value="1st Year">1st Year</option>
+          <option value="2nd Year">2nd Year</option>
+          <option value="3rd Year">3rd Year</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Subjects Taught</label>
+        <select name="subject_ids" class="form-control" multiple size="6">
+          {% for s in subjects %}
+            <option value="{{ s.id }}">{{ s.name }} — {{ s.academic_year or 'All Years' }} — {{ s.branch_scope or s.department or 'All Branches' }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div style="font-size:0.82rem;color:var(--text-muted);margin-bottom:12px;">
+        You can select multiple branches, multiple years, and multiple subjects.
+      </div>
+      <button type="submit" class="btn btn-primary">Add Faculty</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <div class="card-title">All Faculty ({{ faculty_list|length }})</div>
+    {% if faculty_list %}
+      <table>
+        <thead><tr><th>Name</th><th>Username</th><th>Department</th><th>Subjects</th><th>Scope</th><th></th></tr></thead>
+        <tbody>
+        {% for f in faculty_list %}
+          <tr>
+            <td>{{ f.name }}</td>
+            <td>{{ f.username }}</td>
+            <td>{{ f.department }}</td>
+            <td>{{ faculty_subjects_map[f.id] }}</td>
+            <td>{{ faculty_scopes_map[f.id] }}</td>
+            <td>
+              <form method="POST" action="{{ url_for('admin_faculty') }}" style="display:inline;" onsubmit="return confirm('Remove this faculty member?');">
+                <input type="hidden" name="action" value="delete">
+                <input type="hidden" name="faculty_id" value="{{ f.id }}">
+                <button type="submit" class="btn btn-sm btn-danger">Remove</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <div class="empty-state"><div class="icon">👩‍🏫</div>No faculty added yet.</div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

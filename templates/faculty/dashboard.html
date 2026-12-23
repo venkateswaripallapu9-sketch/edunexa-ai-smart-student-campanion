@@ -1,0 +1,99 @@
+{% extends "base_dashboard.html" %}
+{% block title %}Faculty Dashboard — EduNexa AI{% endblock %}
+{% block page_title %}Faculty Dashboard{% endblock %}
+{% block content %}
+
+<div class="section-header">
+  <div>
+    <h1>Welcome back, {{ session.name }} 👋</h1>
+    <p>Here's an overview of your teaching activity.</p>
+  </div>
+</div>
+
+<div class="grid grid-4" style="margin-bottom:24px;">
+  <div class="card stat-card">
+    <div class="stat-icon">📘</div>
+    <div><div class="stat-value">{{ my_subjects|length }}</div><div class="stat-label">Subjects Taught</div></div>
+  </div>
+  <div class="card stat-card">
+    <div class="stat-icon">🎓</div>
+    <div><div class="stat-value">{{ total_students }}</div><div class="stat-label">Total Students</div></div>
+  </div>
+  <div class="card stat-card">
+    <div class="stat-icon">📝</div>
+    <div><div class="stat-value">{{ upcoming_exams|length }}</div><div class="stat-label">Upcoming Exams</div></div>
+  </div>
+  <div class="card stat-card">
+    <div class="stat-icon">📚</div>
+    <div><div class="stat-value">{{ notes_count }}</div><div class="stat-label">Notes Uploaded</div></div>
+  </div>
+</div>
+
+<div class="grid grid-4" style="margin-bottom:24px;">
+  <div class="card stat-card">
+    <div class="stat-icon">🖥️</div>
+    <div><div class="stat-value">{{ active_quizzes }}</div><div class="stat-label">Live/Upcoming Quizzes</div></div>
+  </div>
+</div>
+
+<div class="grid grid-2">
+  <div class="card">
+    <div class="card-title">Your Subjects</div>
+    {% if my_subjects %}
+      <table>
+        <thead><tr><th>Name</th><th>Code</th><th>Department</th></tr></thead>
+        <tbody>
+        {% for s in my_subjects %}
+          <tr><td>{{ s.name }}</td><td>{{ s.code }}</td><td>{{ s.department }}</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <div class="empty-state"><div class="icon">📘</div>No subjects assigned yet.</div>
+    {% endif %}
+  </div>
+
+  <div class="card">
+    <div class="card-title">Upcoming Exams</div>
+    {% if upcoming_exams %}
+      <table>
+        <thead><tr><th>Title</th><th>Subject</th><th>Date</th></tr></thead>
+        <tbody>
+        {% for e in upcoming_exams %}
+          <tr><td>{{ e.title }}</td><td>{{ e.subject_name }}</td><td>{{ e.exam_date }}</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <div class="empty-state"><div class="icon">📝</div>No upcoming exams scheduled.</div>
+    {% endif %}
+  </div>
+</div>
+
+<div class="card" style="margin-top:22px;">
+  <div class="card-title">Recent Online Quiz Results</div>
+  {% if recent_quiz_results %}
+    <table>
+      <thead><tr><th>Student</th><th>Quiz</th><th>Score</th><th>Status</th><th>Submitted</th></tr></thead>
+      <tbody>
+      {% for r in recent_quiz_results %}
+        <tr>
+          <td>{{ r.student_name }}</td>
+          <td>{{ r.quiz_title }}</td>
+          <td>
+            {% if r.total_marks %}
+              {% set pct = (r.score * 100.0 / r.total_marks)|round(1) %}
+              <span class="badge {{ 'badge-success' if pct >= 50 else 'badge-danger' }}">{{ pct }}%</span>
+            {% else %}—{% endif %}
+          </td>
+          <td>{{ 'Expired' if r.status == 'expired' else 'Submitted' }}</td>
+          <td>{{ r.submitted_at|fmt_dt if r.submitted_at else '—' }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <div class="empty-state"><div class="icon">🖥️</div>No quiz attempts recorded yet.</div>
+  {% endif %}
+</div>
+{% endblock %}

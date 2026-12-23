@@ -1,0 +1,52 @@
+{% extends "base_dashboard.html" %}
+{% block title %}Notes — EduNexa AI{% endblock %}
+{% block page_title %}Upload Notes{% endblock %}
+{% block content %}
+
+<div class="grid grid-2" style="align-items:start;">
+  <div class="card">
+    <div class="card-title">Upload New Note</div>
+    <form method="POST" action="{{ url_for('faculty_notes') }}" enctype="multipart/form-data">
+      <div class="form-group">
+        <label>Title</label>
+        <input type="text" name="title" class="form-control" placeholder="e.g. Unit 3 - Sorting Algorithms" required>
+      </div>
+      <div class="form-group">
+        <label>Subject</label>
+        <select name="subject_id" class="form-control" required>
+          <option value="">Select subject</option>
+          {% for s in my_subjects %}<option value="{{ s.id }}">{{ s.name }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="form-group">
+        <label>File</label>
+        <input type="file" name="file" class="form-control" required>
+      </div>
+      <button type="submit" class="btn btn-primary">Upload</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Your Uploaded Notes</div>
+    {% if my_notes %}
+      <table>
+        <thead><tr><th>Title</th><th>Subject</th><th></th></tr></thead>
+        <tbody>
+        {% for n in my_notes %}
+          <tr>
+            <td>{{ n.title }}</td>
+            <td>{{ n.subject_name }}</td>
+            <td>
+              <a class="btn btn-sm btn-outline" href="{{ url_for('download_note', filename=n.filename) }}">Download</a>
+              <a href="{{ url_for('faculty_notes_delete', note_id=n.id) }}" data-confirm="Delete this note?" style="color:var(--danger); font-size:0.82rem; margin-left:8px;">Delete</a>
+            </td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <div class="empty-state"><div class="icon">📚</div>You haven't uploaded any notes yet.</div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

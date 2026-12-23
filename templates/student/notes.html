@@ -1,0 +1,41 @@
+{% extends "base_dashboard.html" %}
+{% block title %}Notes — EduNexa AI{% endblock %}
+{% block page_title %}Study Notes{% endblock %}
+{% block content %}
+
+<div class="section-header">
+  <div>
+    <h1>Notes & Materials</h1>
+    <p>Uploaded by your faculty, organized by subject.</p>
+  </div>
+  <form method="GET" action="{{ url_for('student_notes') }}">
+    <select name="subject" class="form-control" onchange="this.form.submit()" style="min-width:220px;">
+      <option value="">All Subjects</option>
+      {% for s in subjects %}
+        <option value="{{ s.id }}" {{ 'selected' if subject_filter == s.id|string }}>{{ s.name }}</option>
+      {% endfor %}
+    </select>
+  </form>
+</div>
+
+<div class="card">
+  {% if notes %}
+    <table>
+      <thead><tr><th>Title</th><th>Subject</th><th>Faculty</th><th>Uploaded</th><th></th></tr></thead>
+      <tbody>
+      {% for n in notes %}
+        <tr>
+          <td>{{ n.title }}</td>
+          <td>{{ n.subject_name }}</td>
+          <td>{{ n.faculty_name }}</td>
+          <td>{{ n.upload_date.split(' ')[0] if n.upload_date else '' }}</td>
+          <td><a class="btn btn-sm btn-outline" href="{{ url_for('download_note', filename=n.filename) }}">Download</a></td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <div class="empty-state"><div class="icon">📚</div>No notes available for this subject yet.</div>
+  {% endif %}
+</div>
+{% endblock %}

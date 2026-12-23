@@ -1,0 +1,75 @@
+{% extends "base_dashboard.html" %}
+{% block title %}Student Dashboard — EduNexa AI{% endblock %}
+{% block page_title %}Student Dashboard{% endblock %}
+{% block content %}
+
+<div class="section-header">
+  <div>
+    <h1>Welcome back, {{ session.name.split(' ')[0] }} 👋</h1>
+    <p>Roll No: {{ student.roll_no }} · {{ student.class_name }} · {{ student.department }}</p>
+  </div>
+</div>
+
+<div class="grid grid-4" style="margin-bottom:24px;">
+  <div class="card stat-card">
+    <div class="stat-icon">📊</div>
+    <div>
+      <div class="stat-value">{{ marks_avg }}%</div>
+      <div class="stat-label">Average Marks</div>
+    </div>
+  </div>
+  <div class="card stat-card">
+    <div class="stat-icon">✅</div>
+    <div>
+      <div class="stat-value">{{ att_pct }}%</div>
+      <div class="stat-label">Attendance</div>
+    </div>
+  </div>
+  <div class="card stat-card">
+    <div class="stat-icon">📝</div>
+    <div>
+      <div class="stat-value">{{ upcoming_exams|length }}</div>
+      <div class="stat-label">Upcoming Exams</div>
+    </div>
+  </div>
+  <div class="card stat-card">
+    <div class="stat-icon">🗓️</div>
+    <div>
+      <div class="stat-value">{{ pending_tasks }}</div>
+      <div class="stat-label">Pending Tasks</div>
+    </div>
+  </div>
+</div>
+
+<div class="grid grid-2">
+  <div class="card">
+    <div class="card-title">Upcoming Exams</div>
+    {% if upcoming_exams %}
+      <table>
+        <thead><tr><th>Exam</th><th>Subject</th><th>Date</th></tr></thead>
+        <tbody>
+        {% for e in upcoming_exams %}
+          <tr><td>{{ e.title }}</td><td>{{ e.subject_name }}</td><td>{{ e.exam_date }}</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <div class="empty-state"><div class="icon">📭</div>No upcoming exams scheduled.</div>
+    {% endif %}
+  </div>
+
+  <div class="card">
+    <div class="card-title">Recent Notifications</div>
+    {% if recent_notifications %}
+      {% for n in recent_notifications %}
+        <div style="padding:10px 0; border-bottom:1px solid var(--border);">
+          <div style="font-weight:600; font-size:0.9rem;">{{ n.title }}</div>
+          <div style="font-size:0.82rem; color:var(--text-muted);">{{ n.message }}</div>
+        </div>
+      {% endfor %}
+    {% else %}
+      <div class="empty-state"><div class="icon">🔔</div>No notifications yet.</div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

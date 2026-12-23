@@ -1,0 +1,63 @@
+.landing-hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.landing-nav {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 20px 48px;
+}
+.landing-main {
+  flex: 1;
+  display: flex; align-items: center; justify-content: center;
+  padding: 40px 24px;
+  gap: 60px;
+  flex-wrap: wrap;
+}
+.landing-copy { max-width: 480px; }
+.landing-copy h1 { font-size: 2.4rem; line-height: 1.15; margin-bottom: 16px; }
+.landing-copy p { color: var(--text-muted); font-size: 1.05rem; margin-bottom: 28px; }
+.landing-copy .pill-list { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 30px; }
+.pill {
+  background: var(--primary-light); color: var(--primary);
+  padding: 6px 14px; border-radius: 999px; font-size: 0.82rem; font-weight: 600;
+}
+.landing-visual {
+  width: 380px; max-width: 90vw;
+  background: linear-gradient(160deg, var(--primary), var(--accent));
+  border-radius: 20px;
+  padding: 36px;
+  color: #140241;
+  box-shadow: 0 20px 40px rgba(30, 19, 227, 0.25);
+}
+.landing-visual .mock-card {
+  background: rgba(101, 9, 221, 0.15);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 14px;
+  backdrop-filter: blur(6px);
+}
+.landing-visual .mock-bar { height: 8px; border-radius: 999px; background: rgba(255,255,255,0.3); margin: 8px 0; }
+
+.auth-wrapper {
+  min-height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(circle at top left, #eef2ff, #f8fafc 60%);
+  padding: 24px;
+}
+.auth-card {
+  width: 100%; max-width: 400px;
+  background: #fff;
+  border-radius: 16px;
+  padding: 40px 36px;
+  box-shadow: 0 10px 40px rgba(15,23,42,0.08);
+  border: 1px solid var(--border);
+}
+.auth-card h2 { margin: 0 0 6px; font-size: 1.4rem; }
+.auth-card .subtitle { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 24px; }
+.auth-card .btn { width: 100%; justify-content: center; margin-top: 6px; }
+.demo-box {
+  margin-top: 22px; padding: 14px; border-radius: 10px; background: var(--bg-soft);
+  font-size: 0.78rem; color: var(--text-muted); line-height: 1.6;
+}
+.demo-box strong { color: var(--text-dark); }

@@ -1,0 +1,34 @@
+{% extends "base_dashboard.html" %}
+{% block title %}College Info — EduNexa AI{% endblock %}
+{% block page_title %}College Settings{% endblock %}
+{% block content %}
+
+<div class="card" style="max-width:560px;">
+  <div class="card-title">College Information</div>
+  <form method="POST" action="{{ url_for('admin_college') }}">
+    <div class="form-group">
+      <label>College Name</label>
+      <input type="text" name="name" class="form-control" value="{{ college.name if college else '' }}" required>
+    </div>
+    <div class="form-group">
+      <label>Address</label>
+      <textarea name="address" class="form-control">{{ college.address if college else '' }}</textarea>
+    </div>
+    <div class="grid grid-2" style="gap:12px;">
+      <div class="form-group">
+        <label>Phone</label>
+        <input type="text" name="phone" class="form-control" value="{{ college.phone if college else '' }}">
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" name="email" class="form-control" value="{{ college.email if college else '' }}">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Website</label>
+      <input type="text" name="website" class="form-control" value="{{ college.website if college else '' }}">
+    </div>
+    <button type="submit" class="btn btn-primary">Save Changes</button>
+  </form>
+</div>
+{% endblock %}

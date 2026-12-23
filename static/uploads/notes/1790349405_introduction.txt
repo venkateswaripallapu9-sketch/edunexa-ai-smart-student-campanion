@@ -1,0 +1,110 @@
+
+# Introduction to Web Technology
+
+### 1. Definition
+
+**Web Technology** refers to the tools, languages, protocols, and techniques used to **create, develop, and maintain websites and web applications** on the Internet.
+
+### 2. What is the World Wide Web?
+
+The **World Wide Web (WWW)** is a collection of interconnected web pages and resources that can be accessed through the Internet using a web browser.
+
+Examples:
+
+* Google
+* YouTube
+* Instagram
+* Wikipedia
+
+### 3. Main Components of Web Technology
+
+**1. HTML (HyperText Markup Language)**
+
+* Used to create the **structure of a web page**.
+* Defines headings, paragraphs, images, links, tables, forms, etc.
+
+**2. CSS (Cascading Style Sheets)**
+
+* Used to **design and style** web pages.
+* Controls colors, fonts, layouts, spacing, and animations.
+
+**3. JavaScript**
+
+* Used to add **interactivity and dynamic behavior** to web pages.
+* Example: buttons, pop-ups, form validation, sliders.
+
+**4. Web Browser**
+
+* Software used to access and display web pages.
+* Examples: Chrome, Edge, Firefox.
+
+**5. Web Server**
+
+* A computer/software that stores and delivers web pages and other resources to users.
+
+### 4. How the Web Works
+
+The basic process is:
+
+**User → Web Browser → Internet → Web Server → Web Page → Browser**
+
+Example:
+
+1. User enters a website address.
+2. Browser sends a request to the web server.
+3. Server processes the request.
+4. Server sends the required files.
+5. Browser displays the web page.
+
+### 5. Important Web Technologies
+
+| Technology | Purpose                                  |
+| ---------- | ---------------------------------------- |
+| HTML       | Structure of webpage                     |
+| CSS        | Styling and design                       |
+| JavaScript | Interactivity                            |
+| HTTP/HTTPS | Communication between browser and server |
+| URL        | Address of a web resource                |
+| Web Server | Stores and provides web resources        |
+| Database   | Stores application data                  |
+
+### 6. Types of Websites
+
+**Static Website**
+
+* Content remains mostly fixed.
+* Usually developed using HTML and CSS.
+* Example: simple portfolio website.
+
+**Dynamic Website**
+
+* Content can change based on user actions or data.
+* Often uses JavaScript, server-side programming, and databases.
+* Example: online shopping website.
+
+### 7. Applications of Web Technology
+
+* E-commerce
+* Online banking
+* Education and e-learning
+* Social networking
+* Online ticket booking
+* Government services
+* Healthcare websites
+* Entertainment
+* Business applications
+
+### 8. Advantages of Web Technology
+
+* Easy access from anywhere through the Internet.
+* Reduces the need for software installation.
+* Supports online communication and services.
+* Makes information sharing easier.
+* Can be accessed using different devices.
+* Helps businesses provide online services.
+
+### Short Exam Definition
+
+**Web Technology:**
+
+> Web technology is a collection of technologies, languages, protocols, and tools used to develop and access websites and web applications over the Internet.

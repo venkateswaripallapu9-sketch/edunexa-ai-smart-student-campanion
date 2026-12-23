@@ -1,0 +1,86 @@
+{% extends "base_dashboard.html" %}
+{% block title %}Online Exam — EduNexa AI{% endblock %}
+{% block page_title %}Online Exam{% endblock %}
+{% block content %}
+
+<div class="section-header">
+  <div>
+    <h1>Online Exam</h1>
+    <p>Quizzes scheduled by your faculty. Each quiz can be attempted only once.</p>
+  </div>
+</div>
+
+<div class="card" style="margin-bottom:22px;">
+  <div class="card-title">🟢 Live Now</div>
+  {% if live %}
+    <table>
+      <thead><tr><th>Quiz</th><th>Subject</th><th>Closes</th><th>Questions</th><th></th></tr></thead>
+      <tbody>
+      {% for item in live %}
+        <tr>
+          <td>{{ item.quiz.title }}</td>
+          <td>{{ item.quiz.subject_name }}</td>
+          <td>{{ item.quiz.end_time|fmt_dt }}</td>
+          <td>{{ item.quiz.duration_minutes }} min</td>
+          <td>
+            <form method="POST" action="{{ url_for('student_quiz_start', quiz_id=item.quiz.id) }}">
+              <button type="submit" class="btn btn-sm btn-success">
+                {{ 'Continue Quiz' if item.attempt else 'Start Quiz' }}
+              </button>
+            </form>
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <div class="empty-state"><div class="icon">🖥️</div>No quiz is live right now. Check back later!</div>
+  {% endif %}
+</div>
+
+<div class="grid grid-2">
+  <div class="card">
+    <div class="card-title">📅 Upcoming</div>
+    {% if upcoming %}
+      <table>
+        <thead><tr><th>Quiz</th><th>Subject</th><th>Opens</th></tr></thead>
+        <tbody>
+        {% for item in upcoming %}
+          <tr><td>{{ item.quiz.title }}</td><td>{{ item.quiz.subject_name }}</td><td>{{ item.quiz.start_time|fmt_dt }}</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <div class="empty-state"><div class="icon">📅</div>Nothing scheduled yet.</div>
+    {% endif %}
+  </div>
+
+  <div class="card">
+    <div class="card-title">✅ Completed</div>
+    {% if completed %}
+      <table>
+        <thead><tr><th>Quiz</th><th>Result</th></tr></thead>
+        <tbody>
+        {% for item in completed %}
+          <tr>
+            <td>{{ item.quiz.title }}</td>
+            <td>
+              {% if item.attempt and item.attempt.status in ['submitted','expired'] %}
+                {% set pct = (item.attempt.score * 100.0 / item.attempt.total_marks)|round(1) if item.attempt.total_marks else 0 %}
+                <a href="{{ url_for('student_quiz_result', quiz_id=item.quiz.id) }}" class="badge {{ 'badge-success' if pct >= 50 else 'badge-danger' }}">
+                  {{ pct }}% {{ '(expired)' if item.attempt.status == 'expired' }}
+                </a>
+              {% else %}
+                <span class="badge badge-neutral">Missed</span>
+              {% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <div class="empty-state"><div class="icon">✅</div>No completed quizzes yet.</div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

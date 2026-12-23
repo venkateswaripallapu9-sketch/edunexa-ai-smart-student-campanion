@@ -1,0 +1,51 @@
+{% extends "base_dashboard.html" %}
+{% block title %}Quiz Results — EduNexa AI{% endblock %}
+{% block page_title %}Quiz Results{% endblock %}
+{% block content %}
+
+<div class="section-header">
+  <div>
+    <h1>{{ quiz.title }}</h1>
+    <p>{{ quiz.subject_name }} · {{ quiz.start_time|fmt_dt }} → {{ quiz.end_time|fmt_dt }}</p>
+  </div>
+  <a href="{{ url_for('faculty_quizzes') }}" class="btn btn-outline">← Back to Online Exam</a>
+</div>
+
+<div class="grid grid-4" style="margin-bottom:22px;">
+  <div class="card stat-card"><div class="stat-icon">✅</div><div><div class="stat-value">{{ stats.attempted }}</div><div class="stat-label">Attempted</div></div></div>
+  <div class="card stat-card"><div class="stat-icon">⌛</div><div><div class="stat-value">{{ stats.not_attempted }}</div><div class="stat-label">Not Attempted</div></div></div>
+  <div class="card stat-card"><div class="stat-icon">📊</div><div><div class="stat-value">{{ stats.average }}%</div><div class="stat-label">Average Score</div></div></div>
+  <div class="card stat-card"><div class="stat-icon">🏆</div><div><div class="stat-value">{{ stats.highest }}%</div><div class="stat-label">Highest Score</div></div></div>
+</div>
+
+<div class="card">
+  <div class="card-title">Student Results</div>
+  {% if rows %}
+    <table>
+      <thead><tr><th>Student</th><th>Roll No</th><th>Status</th><th>Score</th><th>Submitted</th></tr></thead>
+      <tbody>
+      {% for r in rows %}
+        <tr>
+          <td>{{ r.student_name }}</td>
+          <td>{{ r.roll_no }}</td>
+          <td>
+            {% if r.status == 'submitted' %}<span class="badge badge-success">Submitted</span>
+            {% elif r.status == 'expired' %}<span class="badge badge-warning">Expired</span>
+            {% elif r.status == 'in_progress' %}<span class="badge badge-info">In Progress</span>
+            {% else %}<span class="badge badge-neutral">Not Attempted</span>{% endif %}
+          </td>
+          <td>
+            {% if r.total_marks %}
+              {{ r.score }} / {{ r.total_marks }} ({{ (r.score * 100.0 / r.total_marks)|round(1) }}%)
+            {% else %}—{% endif %}
+          </td>
+          <td>{{ r.submitted_at|fmt_dt if r.submitted_at else '—' }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <div class="empty-state"><div class="icon">🎓</div>No students enrolled yet.</div>
+  {% endif %}
+</div>
+{% endblock %}

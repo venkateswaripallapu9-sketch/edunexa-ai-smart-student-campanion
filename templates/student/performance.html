@@ -1,0 +1,41 @@
+{% extends "base_dashboard.html" %}
+{% block title %}Performance — EduNexa AI{% endblock %}
+{% block page_title %}Performance Analytics{% endblock %}
+{% block content %}
+
+<div class="section-header">
+  <div>
+    <h1>Performance Analytics</h1>
+    <p>Compare your marks and attendance across subjects.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">Marks vs Attendance by Subject</div>
+  {% if labels %}
+    <canvas data-chart="bar"
+      data-labels='{{ labels|tojson }}'
+      data-values='{{ marks_data|tojson }}'
+      data-values2='{{ att_data|tojson }}'
+      data-label="Marks %"
+      data-label2="Attendance %"
+      height="100"></canvas>
+  {% else %}
+    <div class="empty-state"><div class="icon">📈</div>Not enough data yet to show analytics.</div>
+  {% endif %}
+</div>
+
+<div class="card" style="margin-top:22px;">
+  <div class="card-title">Insights</div>
+  <ul style="font-size:0.9rem; color:var(--text-dark); line-height:1.9; padding-left:20px;">
+    {% for i in range(labels|length) %}
+      {% if att_data[i] < 75 %}
+        <li>Your attendance in <strong>{{ labels[i] }}</strong> ({{ att_data[i] }}%) is below the recommended 75% — consider attending more classes.</li>
+      {% endif %}
+      {% if marks_data[i] < 50 %}
+        <li>Your average score in <strong>{{ labels[i] }}</strong> ({{ marks_data[i] }}%) could use improvement — check the Notes section for study material.</li>
+      {% endif %}
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}

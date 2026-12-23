@@ -1,0 +1,65 @@
+{% extends "base_dashboard.html" %}
+{% block title %}Subjects — EduNexa AI{% endblock %}
+{% block page_title %}Manage Subjects{% endblock %}
+{% block content %}
+
+<div class="grid grid-2" style="align-items:start;">
+  <div class="card">
+    <div class="card-title">Add Subject</div>
+    <form method="POST" action="{{ url_for('admin_subjects') }}">
+      <input type="hidden" name="action" value="add">
+      <div class="form-group"><label>Subject Name</label><input type="text" name="name" class="form-control" required></div>
+      <div class="form-group"><label>Subject Code</label><input type="text" name="code" class="form-control" required></div>
+      <div class="form-group">
+        <label>Branch</label>
+        <select name="branch_scope" class="form-control" required>
+          <option value="ALL">All Branches / Common Subject</option>
+          {% for b in branches %}<option value="{{ b }}">{{ b }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Department (existing field)</label>
+        <input type="text" name="department" class="form-control" placeholder="e.g. CME">
+      </div>
+      <div class="form-group">
+        <label>Academic Year</label>
+        <select name="academic_year" class="form-control" required>
+          <option value="ALL">All Years</option>
+          <option value="1st Year">1st Year</option>
+          <option value="2nd Year">2nd Year</option>
+          <option value="3rd Year">3rd Year</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-primary">Add Subject</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <div class="card-title">All Subjects ({{ subjects|length }})</div>
+    {% if subjects %}
+      <table>
+        <thead><tr><th>Name</th><th>Code</th><th>Branch</th><th>Year</th><th></th></tr></thead>
+        <tbody>
+        {% for s in subjects %}
+          <tr>
+            <td>{{ s.name }}</td>
+            <td>{{ s.code }}</td>
+            <td>{{ s.branch_scope or s.department or '—' }}</td>
+            <td>{{ s.academic_year or 'All Years' }}</td>
+            <td>
+              <form method="POST" action="{{ url_for('admin_subjects') }}" style="display:inline;" onsubmit="return confirm('Remove this subject?');">
+                <input type="hidden" name="action" value="delete">
+                <input type="hidden" name="subject_id" value="{{ s.id }}">
+                <button type="submit" class="btn btn-sm btn-danger">Remove</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <div class="empty-state"><div class="icon">📘</div>No subjects added yet.</div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

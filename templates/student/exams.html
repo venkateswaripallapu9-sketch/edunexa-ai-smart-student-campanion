@@ -1,0 +1,40 @@
+{% extends "base_dashboard.html" %}
+{% block title %}Exams — EduNexa AI{% endblock %}
+{% block page_title %}Exams{% endblock %}
+{% block content %}
+
+<div class="section-header">
+  <div>
+    <h1>Exam Schedule</h1>
+    <p>All scheduled exams across your subjects.</p>
+  </div>
+</div>
+
+<div class="card">
+  {% if exams %}
+    <table>
+      <thead><tr><th>Title</th><th>Subject</th><th>Faculty</th><th>Date</th><th>Max Marks</th><th>Status</th></tr></thead>
+      <tbody>
+      {% for e in exams %}
+        <tr>
+          <td>{{ e.title }}</td>
+          <td>{{ e.subject_name }}</td>
+          <td>{{ e.faculty_name }}</td>
+          <td>{{ e.exam_date }}</td>
+          <td>{{ e.max_marks|int }}</td>
+          <td>
+            {% if e.exam_date >= today %}
+              <span class="badge badge-info">Upcoming</span>
+            {% else %}
+              <span class="badge badge-neutral">Completed</span>
+            {% endif %}
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <div class="empty-state"><div class="icon">📝</div>No exams scheduled yet.</div>
+  {% endif %}
+</div>
+{% endblock %}

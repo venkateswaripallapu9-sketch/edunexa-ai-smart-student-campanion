@@ -1,0 +1,52 @@
+{% extends "base_dashboard.html" %}
+{% block title %}Attendance — EduNexa AI{% endblock %}
+{% block page_title %}My Attendance{% endblock %}
+{% block content %}
+
+<div class="section-header">
+  <div>
+    <h1>Attendance Overview</h1>
+    <p>Subject-wise attendance percentage and recent records.</p>
+  </div>
+</div>
+
+<div class="grid grid-2" style="margin-bottom:22px;">
+  {% for s in subjects %}
+    {% set pct = ((s.present or 0) / s.total * 100)|round(1) if s.total else 0 %}
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <div style="font-weight:700;">{{ s.name }}</div>
+        <div style="font-weight:800; color: {{ 'var(--success)' if pct >= 75 else ('var(--warning)' if pct >= 50 else 'var(--danger)') }};">{{ pct }}%</div>
+      </div>
+      <div class="progress-bar-track"><div class="progress-bar-fill" style="width:{{ pct }}%;"></div></div>
+      <div style="font-size:0.8rem; color:var(--text-muted); margin-top:6px;">{{ s.present or 0 }} present of {{ s.total or 0 }} classes</div>
+    </div>
+  {% endfor %}
+</div>
+
+<div class="card">
+  <div class="card-title">Recent Attendance Records</div>
+  {% if records %}
+    <table>
+      <thead><tr><th>Date</th><th>Subject</th><th>Status</th></tr></thead>
+      <tbody>
+      {% for r in records %}
+        <tr>
+          <td>{{ r.date }}</td>
+          <td>{{ r.subject_name }}</td>
+          <td>
+            {% if r.status == 'Present' %}
+              <span class="badge badge-success">Present</span>
+            {% else %}
+              <span class="badge badge-danger">Absent</span>
+            {% endif %}
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <div class="empty-state"><div class="icon">✅</div>No attendance records yet.</div>
+  {% endif %}
+</div>
+{% endblock %}

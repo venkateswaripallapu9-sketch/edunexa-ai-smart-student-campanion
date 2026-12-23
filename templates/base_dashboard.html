@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}EduNexa AI{% endblock %}</title>
+<link rel="icon" href="{{ url_for('static', filename='images/logo.png') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/responsive.css') }}">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="logo-dot">E</span> EduNexa AI
+    </div>
+
+    {% if session.role == 'student' %}
+      <div class="nav-section-label">Learning</div>
+      <a class="nav-link {{ 'active' if request.endpoint == 'student_dashboard' }}" href="{{ url_for('student_dashboard') }}"><span class="icon">🏠</span> Dashboard</a>
+      <a class="nav-link {{ 'active' if request.endpoint == 'student_chatbot' }}" href="{{ url_for('student_chatbot') }}"><span class="icon">💬</span> AI Chatbot</a>
+      <a class="nav-link {{ 'active' if request.endpoint == 'student_planner' }}" href="{{ url_for('student_planner') }}"><span class="icon">🗓️</span> Planner</a>
+      <a class="nav-link {{ 'active' if request.endpoint == 'student_notes' }}" href="{{ url_for('student_notes') }}"><span class="icon">📚</span> Notes</a>
+      <div class="nav-section-label">Academics</div>
+      <a class="nav-link {{ 'active' if request.endpoint == 'student_exams' }}" href="{{ url_for('student_exams') }}"><span class="icon">📝</span> Exams</a>
+      <a class="nav-link {{ 'active' if request.endpoint in ['student_quizzes','student_quiz_attempt','student_quiz_result'] }}" href="{{ url_for('student_quizzes') }}"><span class="icon">🖥️</span> Online Exam</a>
+      <a class="nav-link {{ 'active' if request.endpoint == 'student_marks' }}" href="{{ url_for('student_marks') }}"><span class="icon">📊</span> Marks</a>
+      <a class="nav-link {{ 'active' if request.endpoint == 'student_attendance' }}" href="{{ url_for('student_attendance') }}"><span class="icon">✅</span> Attendance</a>
+      <a class="nav-link {{ 'active' if request.endpoint == 'student_performance' }}" href="{{ url_for('student_performance') }}"><span class="icon">📈</span> Performance</a>
+      <a class="nav-link {{ 'active' if request.endpoint == 'student_notifications' }}" href="{{ url_for('student_notifications') }}"><span class="icon">🔔</span> Notifications</a>
+    {% elif session.role == 'faculty' %}
+      <div class="nav-section-label">Overview</div>
+      <a class="nav-link {{ 'active' if request.endpoint == 'faculty_dashboard' }}" href="{{ url_for('faculty_dashboard') }}"><span class="icon">🏠</span> Dashboard</a>
+      <a class="nav-link {{ 'active' if request.endpoint == 'faculty_students' }}" href="{{ url_for('faculty_students') }}"><span class="icon">🎓</span> Students</a>
+      <div class="nav-section-label">Academics</div>
+      <a class="nav-link {{ 'active' if request.endpoint == 'faculty_marks' }}" href="{{ url_for('faculty_marks') }}"><span class="icon">📊</span> Marks</a>
+      <a class="nav-link {{ 'active' if request.endpoint == 'faculty_attendance' }}" href="{{ url_for('faculty_attendance') }}"><span class="icon">✅</span> Attendance</a>
+      <a class="nav-link {{ 'active' if request.endpoint == 'faculty_notes' }}" href="{{ url_for('faculty_notes') }}"><span class="icon">📚</span> Notes</a>
+      <a class="nav-link {{ 'active' if request.endpoint == 'faculty_exams' }}" href="{{ url_for('faculty_exams') }}"><span class="icon">📝</span> Exams</a>
+      <a class="nav-link {{ 'active' if request.endpoint in ['faculty_quizzes','faculty_quiz_results'] }}" href="{{ url_for('faculty_quizzes') }}"><span class="icon">🖥️</span> Online Exam</a>
+      <a class="nav-link {{ 'active' if request.endpoint == 'faculty_notifications' }}" href="{{ url_for('faculty_notifications') }}"><span class="icon">🔔</span> Notifications</a>
+    {% elif session.role == 'admin' %}
+      <div class="nav-section-label">Overview</div>
+      <a class="nav-link {{ 'active' if request.endpoint == 'admin_dashboard' }}" href="{{ url_for('admin_dashboard') }}"><span class="icon">🏠</span> Dashboard</a>
+      <div class="nav-section-label">Management</div>
+      <a class="nav-link {{ 'active' if request.endpoint == 'admin_students' }}" href="{{ url_for('admin_students') }}"><span class="icon">🎓</span> Students</a>
+      <a class="nav-link {{ 'active' if request.endpoint == 'admin_faculty' }}" href="{{ url_for('admin_faculty') }}"><span class="icon">👩‍🏫</span> Faculty</a>
+      <a class="nav-link {{ 'active' if request.endpoint == 'admin_subjects' }}" href="{{ url_for('admin_subjects') }}"><span class="icon">📘</span> Subjects</a>
+      <a class="nav-link {{ 'active' if request.endpoint == 'admin_college' }}" href="{{ url_for('admin_college') }}"><span class="icon">🏫</span> College</a>
+      <a class="nav-link {{ 'active' if request.endpoint == 'admin_notifications' }}" href="{{ url_for('admin_notifications') }}"><span class="icon">🔔</span> Notifications</a>
+    {% endif %}
+
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="avatar">{{ session.name[0]|upper if session.name else '?' }}</div>
+        <div>
+          <div class="name">{{ session.name }}</div>
+          <div class="role">{{ session.role }}</div>
+        </div>
+      </div>
+      <a class="logout-link" href="{{ url_for('logout') }}">↩ Log out</a>
+    </div>
+  </aside>
+
+  <div class="main-content">
+    <div class="topbar">
+      <h1>{% block page_title %}Dashboard{% endblock %}</h1>
+      <div style="font-size:0.85rem; color:var(--text-muted);">{{ now.strftime('%A, %d %B %Y') }}</div>
+    </div>
+
+    <div class="content-area">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">{{ message }}</div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+
+      {% block content %}{% endblock %}
+    </div>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

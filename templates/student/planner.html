@@ -1,0 +1,50 @@
+{% extends "base_dashboard.html" %}
+{% block title %}Planner — EduNexa AI{% endblock %}
+{% block page_title %}Study Planner{% endblock %}
+{% block content %}
+
+<div class="grid grid-2" style="align-items:start;">
+  <div class="card">
+    <div class="card-title">Add a New Task</div>
+    <form id="task-form" method="POST" action="{{ url_for('student_planner') }}">
+      <div class="form-group">
+        <label>Task Title</label>
+        <input type="text" name="title" class="form-control" placeholder="e.g. Revise Chapter 4" required>
+      </div>
+      <div class="form-group">
+        <label>Description (optional)</label>
+        <textarea name="description" class="form-control" placeholder="Add any notes..."></textarea>
+      </div>
+      <div class="form-group">
+        <label>Due Date</label>
+        <input type="date" name="due_date" class="form-control">
+      </div>
+      <button type="submit" class="btn btn-primary">Add Task</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Your Tasks ({{ tasks|length }})</div>
+    {% if tasks %}
+      {% for t in tasks %}
+        <div style="display:flex; align-items:flex-start; gap:12px; padding:12px 0; border-bottom:1px solid var(--border);">
+          <a href="{{ url_for('student_planner_toggle', task_id=t.id) }}" style="font-size:1.2rem; line-height:1;">
+            {{ '✅' if t.completed else '⬜' }}
+          </a>
+          <div style="flex:1;">
+            <div style="font-weight:600; {{ 'text-decoration:line-through; color:var(--text-muted);' if t.completed }}">{{ t.title }}</div>
+            {% if t.description %}<div style="font-size:0.82rem; color:var(--text-muted);">{{ t.description }}</div>{% endif %}
+            {% if t.due_date %}<div style="font-size:0.78rem; color:var(--primary); margin-top:4px;">Due: {{ t.due_date }}</div>{% endif %}
+          </div>
+          <a href="{{ url_for('student_planner_delete', task_id=t.id) }}" data-confirm="Delete this task?" style="color:var(--danger); font-size:0.85rem;">Delete</a>
+        </div>
+      {% endfor %}
+    {% else %}
+      <div class="empty-state"><div class="icon">🗓️</div>No tasks yet — add one to get started.</div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/planner.js') }}"></script>
+{% endblock %}

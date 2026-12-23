@@ -1,0 +1,56 @@
+{% extends "base_dashboard.html" %}
+{% block title %}Exams — EduNexa AI{% endblock %}
+{% block page_title %}Manage Exams{% endblock %}
+{% block content %}
+
+<div class="grid grid-2" style="align-items:start;">
+  <div class="card">
+    <div class="card-title">Schedule New Exam</div>
+    <form method="POST" action="{{ url_for('faculty_exams') }}">
+      <div class="form-group">
+        <label>Exam Title</label>
+        <input type="text" name="title" class="form-control" placeholder="e.g. Unit Test 2" required>
+      </div>
+      <div class="form-group">
+        <label>Subject</label>
+        <select name="subject_id" class="form-control" required>
+          <option value="">Select subject</option>
+          {% for s in my_subjects %}<option value="{{ s.id }}">{{ s.name }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="grid grid-2" style="gap:12px;">
+        <div class="form-group">
+          <label>Exam Date</label>
+          <input type="date" name="exam_date" class="form-control" required>
+        </div>
+        <div class="form-group">
+          <label>Max Marks</label>
+          <input type="number" name="max_marks" class="form-control" value="100" required>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary">Schedule Exam</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Your Scheduled Exams</div>
+    {% if my_exams %}
+      <table>
+        <thead><tr><th>Title</th><th>Subject</th><th>Date</th><th></th></tr></thead>
+        <tbody>
+        {% for e in my_exams %}
+          <tr>
+            <td>{{ e.title }}</td>
+            <td>{{ e.subject_name }}</td>
+            <td>{{ e.exam_date }}</td>
+            <td><a href="{{ url_for('faculty_exams_delete', exam_id=e.id) }}" data-confirm="Delete this exam?" style="color:var(--danger); font-size:0.82rem;">Delete</a></td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <div class="empty-state"><div class="icon">📝</div>No exams scheduled yet.</div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

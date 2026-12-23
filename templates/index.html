@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}EduNexa AI — Smart Campus Management{% endblock %}
+{% block content %}
+<div class="landing-hero">
+  <nav class="landing-nav">
+    <div class="brand"><span class="logo-dot">E</span> EduNexa AI</div>
+    <a href="{{ url_for('login') }}" class="btn btn-primary">Log In</a>
+  </nav>
+
+  <div class="landing-main">
+    <div class="landing-copy">
+      <h1>One platform for students, faculty, and administration.</h1>
+      <p>EduNexa AI brings marks, attendance, notes, exams, and an AI study assistant together in a single, simple dashboard for your entire campus.</p>
+      <div class="pill-list">
+        <span class="pill">AI Chatbot</span>
+        <span class="pill">Smart Planner</span>
+        <span class="pill">Attendance Tracking</span>
+        <span class="pill">Performance Analytics</span>
+      </div>
+      <a href="{{ url_for('login') }}" class="btn btn-primary">Get Started →</a>
+    </div>
+
+    <div class="landing-visual">
+      <div class="mock-card">
+        <div style="font-weight:700; margin-bottom:8px;">Overall Performance</div>
+        <div class="mock-bar" style="width:82%;"></div>
+        <div class="mock-bar" style="width:64%;"></div>
+        <div class="mock-bar" style="width:91%;"></div>
+      </div>
+      <div class="mock-card">
+        <div style="font-weight:700; margin-bottom:8px;">Attendance</div>
+        <div style="font-size:1.8rem; font-weight:800;">92%</div>
+      </div>
+      <div class="mock-card">
+        <div style="font-weight:700;">💬 "What's my attendance this month?"</div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends "base_dashboard.html" %}
+{% block title %}Students — EduNexa AI{% endblock %}
+{% block page_title %}Students{% endblock %}
+{% block content %}
+
+<div class="section-header">
+  <div>
+    <h1>Student Directory</h1>
+    <p>Students are grouped by academic year and branch for easy analysis.</p>
+  </div>
+  <form method="GET" action="{{ url_for('faculty_students') }}" style="display:flex; gap:8px;">
+    <input type="text" name="q" class="form-control" placeholder="Search by name or roll no..." value="{{ search }}" style="min-width:240px;">
+    <button class="btn btn-outline" type="submit">Search</button>
+  </form>
+</div>
+
+{% if groups %}
+  {% for group_key, group_students in groups.items() %}
+    <div class="card" style="margin-bottom:18px;">
+      <div class="card-title">
+        {{ group_key[0] }} — {{ group_key[1] }}
+        <span class="badge badge-info" style="margin-left:8px;">{{ group_students|length }} Student{% if group_students|length != 1 %}s{% endif %}</span>
+      </div>
+      <table>
+        <thead><tr><th>Name</th><th>Roll No</th><th>Class</th><th>Email</th></tr></thead>
+        <tbody>
+        {% for s in group_students %}
+          <tr>
+            <td>{{ s.name }}</td>
+            <td>{{ s.roll_no }}</td>
+            <td>{{ s.class_name }}</td>
+            <td>{{ s.email }}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% endfor %}
+{% else %}
+  <div class="card">
+    <div class="empty-state"><div class="icon">🎓</div>No students found.</div>
+  </div>
+{% endif %}
+{% endblock %}

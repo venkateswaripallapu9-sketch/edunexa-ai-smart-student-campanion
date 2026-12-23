@@ -1,0 +1,623 @@
+{% extends "base_dashboard.html" %}
+
+{% block title %}{{ quiz.title }} — EduNexa AI{% endblock %}
+{% block page_title %}Attempting Quiz{% endblock %}
+
+{% block content %}
+
+<div class="card" style="max-width:820px; margin:0 auto;">
+
+  <!-- =========================
+       QUIZ HEADER
+  ========================== -->
+  <div style="
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      margin-bottom:10px;
+  ">
+
+    <div>
+      <div class="card-title" style="margin-bottom:2px;">
+        {{ quiz.title }}
+      </div>
+
+      <div style="
+          font-size:0.85rem;
+          color:var(--text-muted);
+      ">
+        {{ questions|length }} question(s) ·
+        Answer all before time runs out
+      </div>
+    </div>
+
+
+    <!-- Timer -->
+    <div id="timer"
+         style="
+           font-size:1.3rem;
+           font-weight:800;
+           color:var(--danger);
+           background:#fee2e2;
+           padding:8px 16px;
+           border-radius:10px;
+         ">
+      --:--
+    </div>
+
+  </div>
+
+
+  <!-- =========================
+       WEBCAM PROCTORING
+  ========================== -->
+
+  <div style="
+      margin-bottom:16px;
+      padding:14px;
+      background:var(--bg-soft);
+      border:1px solid var(--border);
+      border-radius:10px;
+  ">
+
+    <div style="
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        margin-bottom:10px;
+    ">
+
+      <strong>
+        Webcam Proctoring
+      </strong>
+
+      <span id="camera-status"
+            style="
+              font-size:0.85rem;
+              color:#b45309;
+              font-weight:600;
+            ">
+        Camera starting...
+      </span>
+
+    </div>
+
+
+    <!-- Camera -->
+    <video
+      id="proctoring-camera"
+      autoplay
+      muted
+      playsinline
+      width="320"
+      height="240"
+      style="
+        width:100%;
+        max-width:320px;
+        height:auto;
+        display:block;
+        margin:0 auto;
+        border-radius:10px;
+        background:#000;
+        object-fit:cover;
+        transform:scaleX(-1);
+      ">
+    </video>
+
+
+    <!-- Camera Error -->
+    <div id="camera-error"
+         style="
+           display:none;
+           margin-top:10px;
+           padding:10px;
+           background:#fee2e2;
+           color:#991b1b;
+           border:1px solid #fecaca;
+           border-radius:8px;
+           font-size:0.85rem;
+         ">
+    </div>
+
+  </div>
+
+
+  <!-- =========================
+       PROCTORING STATUS
+  ========================== -->
+
+  <div style="
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      background:#fff7ed;
+      border:1px solid #fed7aa;
+      padding:10px 14px;
+      border-radius:10px;
+      margin-bottom:16px;
+      font-size:0.9rem;
+  ">
+
+    <div>
+
+      <strong>
+        Proctoring Active
+      </strong>
+
+      <div style="
+          font-size:0.78rem;
+          color:var(--text-muted);
+      ">
+        Tab switching and copy operations are monitored.
+      </div>
+
+    </div>
+
+
+    <div>
+
+      <strong>
+        Violations:
+      </strong>
+
+      <span id="violation-count">
+        {{ violation_count|default(0) }}
+      </span>
+
+      / 2
+
+    </div>
+
+  </div>
+
+
+  <!-- =========================
+       PROCTORING WARNING
+  ========================== -->
+
+  <div id="proctoring-message"
+       style="
+         display:none;
+         background:#fee2e2;
+         color:#991b1b;
+         border:1px solid #fecaca;
+         padding:12px;
+         border-radius:8px;
+         margin-bottom:14px;
+         font-weight:600;
+         text-align:center;
+       ">
+  </div>
+
+
+  <!-- =========================
+       QUIZ FORM
+  ========================== -->
+
+  <form
+    id="quiz-form"
+    method="POST"
+    action="{{ url_for('student_quiz_submit', quiz_id=quiz.id) }}">
+
+    {% for q in questions %}
+
+      <div class="card"
+           style="
+             background:var(--bg-soft);
+             margin-bottom:14px;
+             border:1px solid var(--border);
+           ">
+
+        <div style="
+            font-weight:700;
+            margin-bottom:10px;
+        ">
+
+          {{ loop.index }}.
+          {{ q.question_text }}
+
+          <span class="badge badge-neutral"
+                style="float:right;">
+
+            {{ q.marks|int if q.marks == q.marks|int else q.marks }}
+
+            pt(s)
+
+          </span>
+
+        </div>
+
+
+        {% for opt_key, opt_val in [
+          ('A', q.option_a),
+          ('B', q.option_b),
+          ('C', q.option_c),
+          ('D', q.option_d)
+        ] %}
+
+          <label
+            style="
+              display:flex;
+              align-items:center;
+              gap:10px;
+              padding:8px 10px;
+              border-radius:8px;
+              cursor:pointer;
+            "
+            onmouseover="this.style.background='#fff'"
+            onmouseout="this.style.background='transparent'">
+
+            <input
+              type="radio"
+              name="question_{{ q.id }}"
+              value="{{ opt_key }}"
+              required>
+
+            <span>
+              <strong>
+                {{ opt_key }}.
+              </strong>
+
+              {{ opt_val }}
+            </span>
+
+          </label>
+
+        {% endfor %}
+
+      </div>
+
+    {% endfor %}
+
+
+    <!-- =========================
+         SUBMIT BUTTON
+    ========================== -->
+
+    <button
+      id="submit-quiz-btn"
+      type="submit"
+      class="btn btn-primary"
+      style="width:100%;">
+
+      Submit Quiz
+
+    </button>
+
+  </form>
+
+</div>
+
+{% endblock %}
+
+
+{% block scripts %}
+
+<!-- ==================================================
+     PROCTORING CONFIGURATION
+=================================================== -->
+
+<script>
+window.QUIZ_PROCTORING = {
+    quizId: {{ quiz.id }},
+    violationUrl: "{{ url_for('student_quiz_violation', quiz_id=quiz.id) }}",
+    initialCount: {{ violation_count|default(0) }}
+};
+</script>
+
+
+<!-- ==================================================
+     QUIZ TIMER
+=================================================== -->
+
+<script>
+(function () {
+
+    "use strict";
+
+    let secondsLeft = {{ seconds_left }};
+
+    const timerEl =
+        document.getElementById("timer");
+
+    const form =
+        document.getElementById("quiz-form");
+
+    const submitButton =
+        document.getElementById("submit-quiz-btn");
+
+    let submitted = false;
+
+
+    function render() {
+
+        const minutes =
+            Math.floor(secondsLeft / 60)
+            .toString()
+            .padStart(2, "0");
+
+        const seconds =
+            (secondsLeft % 60)
+            .toString()
+            .padStart(2, "0");
+
+        timerEl.textContent =
+            minutes + ":" + seconds;
+    }
+
+
+    render();
+
+
+    const interval =
+        setInterval(function () {
+
+            secondsLeft -= 1;
+
+
+            if (secondsLeft <= 0) {
+
+                clearInterval(interval);
+
+                secondsLeft = 0;
+
+                render();
+
+
+                if (!submitted) {
+
+                    submitted = true;
+
+
+                    if (submitButton) {
+
+                        submitButton.disabled = true;
+
+                        submitButton.textContent =
+                            "Time expired — submitting...";
+                    }
+
+
+                    HTMLFormElement.prototype.submit
+                        .call(form);
+                }
+
+                return;
+            }
+
+
+            render();
+
+        }, 1000);
+
+
+    form.addEventListener(
+        "submit",
+        function () {
+
+            if (submitted) {
+                return;
+            }
+
+            submitted = true;
+
+            clearInterval(interval);
+        }
+    );
+
+})();
+</script>
+
+
+<!-- ==================================================
+     WEBCAM STARTUP
+=================================================== -->
+
+<script>
+(function () {
+
+    "use strict";
+
+
+    async function startWebcam() {
+
+        const video =
+            document.getElementById(
+                "proctoring-camera"
+            );
+
+        const status =
+            document.getElementById(
+                "camera-status"
+            );
+
+        const errorBox =
+            document.getElementById(
+                "camera-error"
+            );
+
+
+        if (!video) {
+
+            console.error(
+                "Webcam: video element not found."
+            );
+
+            return;
+        }
+
+
+        try {
+
+            if (
+                !navigator.mediaDevices ||
+                !navigator.mediaDevices.getUserMedia
+            ) {
+
+                throw new Error(
+                    "getUserMedia is not supported."
+                );
+            }
+
+
+            status.textContent =
+                "Requesting camera permission...";
+
+            status.style.color =
+                "#b45309";
+
+
+            console.log(
+                "Webcam: requesting permission..."
+            );
+
+
+            const stream =
+                await navigator.mediaDevices
+                    .getUserMedia({
+
+                        video: {
+                            width: {
+                                ideal: 1280
+                            },
+
+                            height: {
+                                ideal: 720
+                            },
+
+                            facingMode: "user"
+                        },
+
+                        audio: false
+                    });
+
+
+            console.log(
+                "Webcam: permission granted."
+            );
+
+
+            video.srcObject = stream;
+
+
+            await video.play();
+
+
+            status.textContent =
+                "Camera Active";
+
+            status.style.color =
+                "#15803d";
+
+
+            errorBox.style.display =
+                "none";
+
+
+            console.log(
+                "Webcam: camera is now active."
+            );
+
+
+        } catch (error) {
+
+            console.error(
+                "Webcam error:",
+                error
+            );
+
+
+            status.textContent =
+                "Camera Not Active";
+
+            status.style.color =
+                "#b91c1c";
+
+
+            errorBox.style.display =
+                "block";
+
+
+            if (
+                error.name ===
+                "NotAllowedError"
+            ) {
+
+                errorBox.textContent =
+                    "Camera permission was denied. Please allow camera access in your browser and reload the quiz.";
+
+            }
+
+            else if (
+                error.name ===
+                "NotFoundError"
+            ) {
+
+                errorBox.textContent =
+                    "No webcam was detected on this computer.";
+
+            }
+
+            else if (
+                error.name ===
+                "NotReadableError"
+            ) {
+
+                errorBox.textContent =
+                    "The webcam is being used by another application. Close Camera, Zoom, Teams, etc.";
+
+            }
+
+            else if (
+                error.name ===
+                "SecurityError"
+            ) {
+
+                errorBox.textContent =
+                    "Browser security settings are blocking webcam access.";
+
+            }
+
+            else {
+
+                errorBox.textContent =
+                    "Camera error: " +
+                    error.name +
+                    " - " +
+                    error.message;
+            }
+        }
+    }
+
+
+    /*
+     * Start webcam after the page is completely loaded.
+     */
+    if (
+        document.readyState ===
+        "loading"
+    ) {
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            startWebcam
+        );
+
+    } else {
+
+        startWebcam();
+    }
+
+})();
+</script>
+
+
+<!-- ==================================================
+     PROCTORING.JS
+=================================================== -->
+
+<script
+  src="{{ url_for('static', filename='js/proctoring.js') }}">
+</script>
+
+{% endblock %}

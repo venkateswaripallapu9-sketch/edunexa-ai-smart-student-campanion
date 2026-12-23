@@ -1,0 +1,44 @@
+{% extends "base_dashboard.html" %}
+{% block title %}Attendance — EduNexa AI{% endblock %}
+{% block page_title %}Mark Attendance{% endblock %}
+{% block content %}
+
+<div class="card" style="margin-bottom:20px;">
+  <div class="card-title">Mark Attendance</div>
+  <form method="POST" action="{{ url_for('faculty_attendance') }}">
+    <div class="grid grid-2" style="gap:16px; margin-bottom:10px;">
+      <div class="form-group">
+        <label>Subject</label>
+        <select name="subject_id" class="form-control" required>
+          <option value="">Select subject</option>
+          {% for s in my_subjects %}<option value="{{ s.id }}">{{ s.name }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Date</label>
+        <input type="date" name="date" class="form-control" value="{{ today }}" required>
+      </div>
+    </div>
+
+    <table>
+      <thead><tr><th>Student</th><th>Roll No</th><th style="width:220px;">Status</th></tr></thead>
+      <tbody>
+      {% for s in students %}
+        <tr>
+          <td>{{ s.name }}</td>
+          <td>{{ s.roll_no }}</td>
+          <td>
+            <select name="status_{{ s.id }}" class="form-control">
+              <option value="Present" selected>Present</option>
+              <option value="Absent">Absent</option>
+            </select>
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+
+    <button type="submit" class="btn btn-primary" style="margin-top:16px;">Save Attendance</button>
+  </form>
+</div>
+{% endblock %}
